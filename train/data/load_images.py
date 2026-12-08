@@ -450,14 +450,14 @@ def load_images(data_configs):
             total_normal += num_normal
             total_anomaly += num_anomaly
 
-            logger.info(f"[DATA] {dataset_name} has normal images: {num_normal}, anomaly images: {num_anomaly}, totel: {len(dataset_samples)}")
+            logger.info(f"[DATA] {dataset_name} has normal images: {num_normal}, anomaly images: {num_anomaly}, total: {len(dataset_samples)}")
 
             samples.extend(dataset_samples)
         else:
             logger.info(f"Unsupported dataset types {dataset_name}")
 
     logger.info(
-        f"Total normal images: {total_normal}, total anomaly images: {total_anomaly}, totel images: {total_normal + total_anomaly}")
+        f"Total normal images: {total_normal}, total anomaly images: {total_anomaly}, total images: {total_normal + total_anomaly}")
 
     return samples
 
