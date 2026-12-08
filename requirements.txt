@@ -1,6 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
 torch==2.8.0+cu128
-pytorch-lightning==2.6.1
 torchvision==0.23.0+cu128
+
+pytorch-lightning==2.6.1
 numpy>=2.0,<2.4
 omegaconf
 pydantic
