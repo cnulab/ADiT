@@ -22,12 +22,66 @@ for further technical details.
 </div>  
 
 ## 🦁 Model Zoo
-    
-| Model Name | Params | Channels | MVTec-AD I-AUC | MVTec-AD P-AP | MVTec-AD PRO |                      Download                       |
-|:-----------|:------:|:--------:|:-------------:|:------------:|:-----------:|:---------------------------------------------------:|
-| ADiT-Small | 3.12M | 144 | 98.9 | 74.1 | 96.2 | [adit_small.pt (12.3 MB)](adit_ckpts/adit_small.pt) |
-| ADiT-Base  | 5.49M | 192 | 99.2 | 74.6 | 96.2 |  [adit_base.pt (21.5 MB)](adit_ckpts/adit_base.pt)  |
-| ADiT-Large | 9.68M | 256 | **99.3** | **75.8** | **96.6** | [adit_large.pt (37.9 MB)](adit_ckpts/adit_large.pt) |
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Model Name</th>
+      <th rowspan="2">Params</th>
+      <th rowspan="2">Channels</th>
+      <th colspan="3" align="center">Retrieval</th>
+      <th colspan="3" align="center">Reconstruction</th>
+      <th rowspan="2">Download</th>
+    </tr>
+    <tr>
+      <th align="center">I-AUC</th>
+      <th align="center">P-AP</th>
+      <th align="center">PRO</th>
+      <th align="center">I-AUC</th>
+      <th align="center">P-AP</th>
+      <th align="center">PRO</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ADiT-Small</td>
+      <td align="center">3.12M</td>
+      <td align="center">144</td>
+      <td align="center">98.9</td>
+      <td align="center">74.1</td>
+      <td align="center">96.2</td>
+      <td align="center">99.0</td>
+      <td align="center">66.9</td>
+      <td align="center">95.0</td>
+      <td><a href="adit_ckpts/adit_small.pt">adit_small.pt</a></td>
+    </tr>
+    <tr>
+      <td>ADiT-Base</td>
+      <td align="center">5.49M</td>
+      <td align="center">192</td>
+      <td align="center">99.2</td>
+      <td align="center">74.6</td>
+      <td align="center">96.2</td>
+      <td align="center">99.2</td>
+      <td align="center">70.3</td>
+      <td align="center"><strong>96.0</strong></td>
+      <td><a href="adit_ckpts/adit_base.pt">adit_base.pt</a></td>
+    </tr>
+    <tr>
+      <td>ADiT-Large</td>
+      <td align="center">9.68M</td>
+      <td align="center">256</td>
+      <td align="center"><strong>99.3</strong></td>
+      <td align="center"><strong>75.8</strong></td>
+      <td align="center"><strong>96.6</strong></td>
+      <td align="center"><strong>99.5</strong></td>
+      <td align="center"><strong>71.4</strong></td>
+      <td align="center">95.8</td>
+      <td><a href="adit_ckpts/adit_large.pt">adit_large.pt</a></td>
+    </tr>
+  </tbody>
+</table>
+<sub><em>Results on MVTec-AD under the multi-class setting.</em></sub>
 
 ## 🔍 Anomaly Detection with ADiT
 To run inference, first clone the repository and install `requirements.txt`.
