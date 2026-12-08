@@ -1,0 +1,15 @@
+torch == 2.8.0+cu128
+pytorch-lightning==2.6.1
+omegaconf
+pydantic
+opencv-python
+scikit-learn
+albumentations
+scikit-image
+pandas
+kornia
+tabulate
+lightly
+torchprofile
+huggingface_hub
+safetensors

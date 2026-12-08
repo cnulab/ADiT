@@ -1,0 +1,4 @@
+{"filename": "data/custom/images/normal_001.png"}
+{"filename": "data/custom/images/normal_002.png"}
+{"filename": "data/custom/images/anomaly_001.png", "mask": "data/custom/masks/anomaly_001.png"}
+{"filename": "data/custom/images/anomaly_002.png", "mask": "data/custom/masks/anomaly_002.png"}

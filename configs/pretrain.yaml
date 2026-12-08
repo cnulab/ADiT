@@ -1,0 +1,136 @@
+out_dir: output_pretrain
+epochs: 100
+long_epoch: true
+batch_size: 1536
+num_workers: 8
+img_size: 224
+resume_interrupted: false
+seed: 0
+accelerator: auto
+strategy: auto
+devices: auto
+precision: auto
+float32_matmul_precision: highest
+anomaly_sample_proportion: -1
+model: adit/adit_base
+checkpoint: null
+
+
+method_args:
+  lr_scale_method: sqrt
+  teacher: dinov3/vitb16
+  teacher_weights: teacher_ckpts/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth
+  student_layer_idx_list: [2, 5, 8, 11]
+  teacher_layer_idx_list: null
+  layer_weight_decay: 0.9
+  layer_weights: null
+  n_dill_projection_layers: 1
+  n_aasr_projection_layers: 1
+  aasr_patch_topk: 4
+  aasr_projection_dim: 256
+  reference_batch_size: ${batch_size}
+  patch_cls_weights:
+  - 0.8
+  - 0.2
+  aasr_dill_weights:
+  - 0.0
+  - 1.0
+  warmup: True
+  evaluation_per_epoch: 1
+
+
+data:
+  datasets:
+    - name: imagenet
+      root: data/imagenet/train
+    - name: dtd
+      root: data/DTD/images
+    - name: M2AD
+      root: data/M2AD
+    - name: 3CAD
+      root: data/3CAD
+    - name: ReinAD
+      root: data/ReinAD
+    - name: realiad
+      root: data/Real-IAD-Variety
+    - name: MANTA
+      root: data/MANTA
+  anomaly_filter: false
+  only_anomaly: false
+
+
+transform_args:
+  image_size:
+  - ${img_size}
+  - ${img_size}
+  num_channels: 3
+  random_resize:
+    min_scale: 0.3
+    max_scale: 1.0
+  random_flip:
+    horizontal_prob: 0.5
+    vertical_prob: 0.5
+  color_jitter:
+    prob: 0.8
+    strength: 1.0
+    brightness: 0.4
+    contrast: 0.4
+    saturation: 0.2
+    hue: 0.1
+  random_gray_scale: 0.2
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+  gaussian_blur:
+    prob: 0.5
+    sigmas:
+    - 0.0
+    - 0.1
+    blur_limit: 0
+
+
+optim: lars
+optim_args:
+  lr: 9.0
+  momentum: 0.9
+  dampening: 0.0
+  weight_decay: 1.0e-06
+  nesterov: false
+  trust_coefficient: 0.001
+  eps: 1.0e-08
+
+
+eval_args:
+  img_size: ${img_size}
+  dataset_name: mpdd
+  eval_data_root: data/mpdd
+  eval_batch_size: 16
+  k_image: 150
+  student_layer_idx_list: ${method_args.student_layer_idx_list}
+  full_item_list: ['bracket_black', 'bracket_brown', 'bracket_white', 'connector', 'metal_plate', 'tubes']
+
+
+callbacks:
+  model_export:
+    every_n_epochs: 1
+  model_checkpoint:
+    dirpath: save_models
+    filename: null
+    monitor: null
+    verbose: false
+    save_last: true
+    save_top_k: 1
+    save_weights_only: false
+    mode: min
+    auto_insert_metric_name: true
+    every_n_train_steps: null
+    train_time_interval: null
+    every_n_epochs: 1
+    save_on_train_epoch_end: null
+    enable_version_counter: false
