@@ -7,13 +7,12 @@
   <a href='LICENSE'><img src='https://img.shields.io/badge/License-Apache2.0-yellow'></a>&ensp; 
 </div>
   
-We introduce the ADiT family, a collection of lightweight Transformer backbones tailored for 
-visual anomaly detection (VAD). ADiT models are trained on over two million images spanning natural 
-and industrial domains with a VAD-specific supervision objective, enabling them to match the performance of 
-SOTA large-scale general-purpose backbones, such as DINOv3, with only **one-tenth the parameters**, 
-while processing 512 × 512 images at over 100 FPS. ADiT is well suited for edge deployment in VAD applications 
-that require compact models and efficient inference. If you work in this field, we invite you to read our paper 
-for further technical details.
+We introduce the ADiT family, a collection of lightweight Transformer backbones tailored for visual anomaly detection (VAD). 
+ADiT models are trained on over two million images spanning natural and industrial domains with a VAD-specific supervision objective, 
+enabling them to match the performance of SOTA large-scale general-purpose backbones, such as DINOv3, with only **one-tenth the parameters**, 
+while processing 512 × 512 images at over 100 FPS. ADiT can be readily integrated into different anomaly detection frameworks, 
+including retrieval-based and reconstruction-based detectors. Its compact architecture and efficient feature extraction make it well suited for 
+resource-constrained and edge deployment scenarios. If you work in this field, we invite you to read our paper for further technical details.
 
 <div align="center">  
 
