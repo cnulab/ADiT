@@ -156,8 +156,8 @@ The key settings are provided in `configs/custom_finetune.yaml`:
 model: adit/adit_base
 checkpoint: adit_ckpts/adit_base_with_heads.pt
 ```
-`model` specifies the model variant to fine-tune, while `checkpoint` points to our pretrained weights, 
-including the projection heads, located in the `adit_ckpts` directory.
+`model` specifies the model variant to fine-tune, 
+`checkpoint` points to our pretrained weights, including the projection heads.
 
 Request [DINOv3](https://ai.meta.com/resources/models-and-libraries/dinov3-downloads/) weights, and download:
 - DINOv3-B/16 (dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth)
