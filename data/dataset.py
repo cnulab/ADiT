@@ -58,7 +58,7 @@ class ADDataset(torch.utils.data.Dataset):
         img = self.data_transform(img)
 
         if label == 0:
-            gt = torch.zeros([1, img.size()[-2], img.size()[-2]])
+            gt = torch.zeros((1, *img.shape[-2:]))
         else:
             gt = Image.open(mask_path).convert('L')
             gt = self.gt_transform(gt)
