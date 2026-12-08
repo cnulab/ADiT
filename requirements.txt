@@ -13,3 +13,5 @@ lightly
 torchprofile
 huggingface_hub
 safetensors
+matplotlib
+h5py
