@@ -63,7 +63,7 @@ class DistillationLoss(Module):
             return tensor.reshape((B*L, C))
 
     def forward(self, teacher_features: Tensor, student_features: Tensor) -> Tensor:
-        """Computes the MSE loss between the student and teacher features.
+        """Computes the Cosine loss between the student and teacher features.
 
         Args:
             teacher_features: Tensor containing teacher representations from the current batch.
@@ -73,7 +73,7 @@ class DistillationLoss(Module):
                 The expected shape is (batch_size, n_features, feature_dim).
 
         Returns:
-            MSE loss as a scalar tensor.
+            Cosine loss as a scalar tensor.
         """
         # Compute the loss.
         loss: Tensor = 1 - self.cos_loss(self.shape_resize(teacher_features), self.shape_resize(student_features))
