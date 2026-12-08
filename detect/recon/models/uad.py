@@ -101,7 +101,8 @@ class Recon(nn.Module):
 
 
     def forward(self, x):
-        en_list = self.encoder.get_intermediate_layers(x, n=self.target_layers, return_class_token=True, norm=False)
+        with torch.no_grad():
+            en_list = self.encoder.get_intermediate_layers(x, n=self.target_layers, return_class_token=True, norm=False)
 
         en_list = [torch.cat([cls_token.unsqueeze(1), patch_tokens], dim=1) for patch_tokens, cls_token in en_list]
         side = int(math.sqrt(en_list[0].shape[1] - 1 - self.encoder.num_register_tokens))
