@@ -2,7 +2,7 @@
   
   
 <div align="center" style="display: flex; justify-content: center; flex-wrap: wrap;">
-  <a href=''><img src='https://img.shields.io/badge/arXiv-Paper-red'></a>&ensp; 
+  <a href='https://arxiv.org/abs/2612.12232'><img src='https://img.shields.io/badge/arXiv-Paper-red'></a>&ensp; 
   <a href='https://huggingface.co/XimiaoZhang/ADiT-Base'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HF-Models-blue'></a>&ensp;
   <a href='LICENSE'><img src='https://img.shields.io/badge/License-Apache2.0-yellow'></a>&ensp; 
 </div>
@@ -12,7 +12,7 @@ ADiT models are trained on over two million images spanning natural and industri
 enabling them to match the performance of SOTA large-scale general-purpose backbones, such as DINOv3, with only **one-tenth the parameters**, 
 while processing 512 × 512 images at over 100 FPS. ADiT can be readily integrated into different anomaly detection frameworks, 
 including retrieval-based and reconstruction-based detectors. Its compact architecture and efficient feature extraction make it well suited for 
-resource-constrained and edge deployment scenarios. If you work in this field, we invite you to read our paper for further technical details.
+resource-constrained and edge deployment scenarios. If you work in this field, we invite you to read our [paper](https://arxiv.org/abs/2612.12232) for further technical details.
 
 <div align="center">  
 
@@ -283,5 +283,12 @@ If you find it useful, consider giving us a ⭐, we’d really appreciate it!
   
 ## 📌 Citation  
 ```
-Coming soon.
+@inproceedings{zhang2026anomaly,
+      title={Anomaly-Distilled Lightweight Transformers for Visual Anomaly Detection}, 
+      author={Ximiao Zhang, Min Xu, Zheng Zhang, and Xiuzhuang Zhou},
+      year={2026},
+      eprint={2612.12232},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV}
+}
 ```
